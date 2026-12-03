@@ -1,0 +1,4 @@
+After moving the Styles to a CSS folder, display is not showing me the page stuctured
+
+Ai:
+<link rel="stylesheet" href="./css/style.css" />
