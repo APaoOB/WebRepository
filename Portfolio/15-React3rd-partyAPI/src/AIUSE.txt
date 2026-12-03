@@ -1,0 +1,45 @@
+How do I run the new version with a 3rd Party? I always forget the steps
+
+AI:
+
+## Run locally
+
+1. Install Node.js 20 or newer and start a local MongoDB server.
+2. In this directory, install dependencies:
+
+   ```sh
+   npm install
+   ```
+
+3. Start the API server in one terminal:
+
+   ```sh
+   npm run server
+   ```
+
+   It connects to `mongodb://127.0.0.1:27017/star-wars` by default. To use
+   another MongoDB instance, set `MONGODB_URI` in your environment or copy
+   `.env.example` to `.env` and edit it.
+
+4. Start the React development server in another terminal:
+
+   ```sh
+   npm run dev
+   ```
+
+   Open the URL printed by Vite. API requests are proxied to the Express server
+   on port 3001.
+
+To create and run a production build, use `npm run build` followed by
+`npm start`.
+
+## Features
+
+- Movie cards are loaded from `GET /api/movies`.
+- React Router opens each featured character and its comments on a movie detail
+  route.
+- Like/dislike counts update in the current app session.
+- Comments are created and loaded through the API and saved in MongoDB.
+
+The API also exposes `GET /api/movies/:episode/comments` and
+`POST /api/movies/:episode/comments`.
